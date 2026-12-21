@@ -37,8 +37,8 @@ On the VM, run `llm_publish.py` and `memory/store_service.py` as services behind
   - `POST /api/mem/<user>` with `{"items":[{"text":"...","kind":"fact"}]}` adds facts.
   - `POST /api/mem/<user>/forget` with `{"id":...}` or `{"text":"..."}` removes facts.
   - `POST /api/mem/<user>/merge` with `{"remove_ids":[...],"items":[...]}` merges facts into summaries.
-- Publish: `POST /api/llm-publish` with header `X-Token` and `{"url":"...","model":"...","state":"live"}`. `GET /health`.
+- Publish: `POST /api/llm-publish` with header `X-Token` and `{"url":"...","model":"...","state":"ready"}`. `GET /health`.
 
 ## State (2026-12-21 02:40 PT)
 
-Proven live with real completions several times on 2026-12-20. On 2026-12-21 the tunnel in llm.json did not answer. The kernel needs a restart. llm.json still says `"state": "starting"`; the publisher should write `"live"` when the tunnel is up.
+Proven live with real completions several times on 2026-12-20. On 2026-12-21 the tunnel in llm.json did not answer. The kernel needs a restart. llm.json still says `"state": "starting"`; host.py writes `"ready"` after the warm-up call succeeds.
