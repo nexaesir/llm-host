@@ -40,7 +40,7 @@ Stop the Kaggle kernel. The tunnel dies with it and the memory store keeps the f
 ## Known gaps
 
 - On 2026-12-21 02:40 PT the tunnel in llm.json was stale and `/v1/models` did not answer. Restart the kernel and confirm llm.json updates.
-- The publisher writes `"state": "starting"` and never changes it to `"live"`. Fix that so agents can trust the field.
+- llm.json still says `"state": "starting"` on 2026-12-21. host.py writes `"ready"` after warm-up, so a stale `starting` means the warm-up did not finish.
 - The endpoint has no key check. Any caller who finds the tunnel can use it.
 - Facts belong to whoever writes them. Do not store secrets; the extraction prompt refuses them, but keep private data out anyway.
 - Never commit tokens, memory databases or browser profiles.
